@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cross-Exchange Arbitrage Calculator</title>
+</head>
+<body>
+  <h1>Cross-Exchange Arbitrage Calculator</h1>
+  <p>Compare one stock on BIST, NYSE and Deutsche Börse and check if buying cheap and selling expensive is profitable after fees.</p>
+
+  <form id="calc">
+    <label>Total (TL)</label>
+    <input name="amount" value="100000">
+
+    <label>BIST price (TL)</label>
+    <input name="bist" value="120">
+
+    <label>NYSE price (USD)</label>
+    <input name="nyse" value="2.38">
+
+    <label>Deutsche Börse price (EUR)</label>
+    <input name="db1" value="2.10">
+
+    <label>USD/TRY</label>
+    <input name="usdtry" value="50.0">
+
+    <label>EUR/TRY</label>
+    <input name="eurtry" value="56.0">
+
+    <label>BIST fee (%)</label>
+    <input name="bist_fee" value="0.2">
+
+    <label>NYSE fee (%)</label>
+    <input name="nyse_fee" value="0.1">
+
+    <label>Deutsche Börse fee (%)</label>
+    <input name="db1_fee" value="0.15">
+
+    <button type="submit">Calculate</button>
+  </form>
+
+  <pre id="result">Result will appear here.</pre>
+    <script>
+    document.getElementById("calc").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const params = new URLSearchParams(new FormData(event.target));
+      const response = await fetch("/calculate?" + params);
+      document.getElementById("result").textContent = await response.text();
+    });
+  </script>
+</body>
+</html>

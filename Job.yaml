@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: arbitrage-job
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: arbitrage
+          image: erentkab/arbitrage:latest
+          imagePullPolicy: Always
+          args: ["100000", "120", "2.38", "2.10", "50.0", "56.0", "0.2", "0.1", "0.15"]

@@ -1,0 +1,9 @@
+# Compiled Programs
+arbitrage
+*.exe
+
+# Logs
+*.log
+
+# Python
+__pycache__/
